@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:StudentParliamentJSON.Models"
+             x:Class="StudentParliamentJSON.MainPage"
+             Title="Студентський парламент — JSON">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+
+        <HorizontalStackLayout Spacing="8">
+            <Button Text="Відкрити" Clicked="OnOpen"/>
+            <Button Text="Зберегти" Clicked="OnSave"/>
+            <Button Text="Додати" Clicked="OnAdd"/>
+            <Button Text="Редагувати" Clicked="OnEdit"/>
+            <Button Text="Видалити" Clicked="OnDelete"/>
+            <Button Text="Про програму" Clicked="OnAbout"/>
+        </HorizontalStackLayout>
+
+        <Grid ColumnDefinitions="*,Auto,*,Auto,*,Auto,Auto"
+              RowDefinitions="Auto">
+
+            <Entry x:Name="SearchName"
+                   Grid.Column="0"
+                   Placeholder="Пошук по ПІБ" />
+
+            <Label Grid.Column="1"
+                   Text="Факультет:"
+                   VerticalTextAlignment="Center"
+                   Margin="8,0" />
+
+            <Picker x:Name="SearchFaculty"
+                    Grid.Column="2" />
+
+            <Label Grid.Column="3"
+                   Text="Курс:"
+                   VerticalTextAlignment="Center"
+                   Margin="8,0" />
+
+            <Picker x:Name="SearchCourse"
+                    Grid.Column="4">
+                <Picker.Items>
+                    <x:String></x:String>
+                    <x:String>1</x:String>
+                    <x:String>2</x:String>
+                    <x:String>3</x:String>
+                    <x:String>4</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Button Grid.Column="5"
+                    Text="Фільтр"
+                    Clicked="OnFilter" />
+
+            <Button Grid.Column="6"
+                    Text="Скинути"
+                    Clicked="OnClear" />
+        </Grid>
+
+        <Label x:Name="CountLabel"
+               Text="Всього: 0"
+               FontAttributes="Bold" />
+
+        <CollectionView x:Name="GridView"
+                        SelectionMode="Single"
+                        HeightRequest="400">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ParliamentMember">
+                    <Grid Padding="8"
+                          ColumnDefinitions="40,*,*,*,60,*">
+                        <Label Grid.Column="0"
+                               Text="{Binding Id}" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Name}" />
+                        <Label Grid.Column="2"
+                               Text="{Binding Faculty}" />
+                        <Label Grid.Column="3"
+                               Text="{Binding Specialty}" />
+                        <Label Grid.Column="4"
+                               Text="{Binding Course}"
+                               HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="5"
+                               Text="{Binding EventType}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

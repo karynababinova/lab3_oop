@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentParliamentJSON.EditPage"
+             Title="Редагування">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="15">
+
+			<Label Text="ID:" FontAttributes="Bold"/>
+			<Label x:Name="LblId"/>
+
+			<Label Text="ПІБ*" FontAttributes="Bold"/>
+			<Entry x:Name="TxtName"/>
+
+			<Label Text="Факультет*" FontAttributes="Bold"/>
+			<Entry x:Name="TxtFaculty"/>
+
+			<Label Text="Спеціальність" FontAttributes="Bold"/>
+			<Entry x:Name="TxtSpecialty"/>
+
+			<Label Text="Курс*" FontAttributes="Bold"/>
+			<Picker x:Name="PickerCourse">
+				<Picker.Items>
+					<x:String>1</x:String>
+					<x:String>2</x:String>
+					<x:String>3</x:String>
+					<x:String>4</x:String>
+				</Picker.Items>
+			</Picker>
+
+			<Label Text="Тип заходу*" FontAttributes="Bold"/>
+			<Entry x:Name="TxtEvent"/>
+
+			<HorizontalStackLayout Spacing="10" Margin="0,20,0,0">
+				<Button Text="Зберегти" Clicked="OnSave"/>
+				<Button Text="Скасувати" Clicked="OnCancel"/>
+			</HorizontalStackLayout>
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>

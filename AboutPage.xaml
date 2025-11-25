@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentParliamentJSON.AboutPage"
+             Title="Про програму">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+
+            <Label Text="Студентський парламент"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="JSON Manager"
+                   FontSize="16"
+                   HorizontalOptions="Center" />
+
+            <BoxView HeightRequest="2" Color="Gray" />
+
+            <Label Text="Інформація про розробника"
+                   FontSize="18"
+                   FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="Auto,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="5">
+
+                <Label Text="ПІБ:" FontAttributes="Bold" />
+                <Label Grid.Column="1"
+                       Text="Бабінова Карина Миколаївна" />
+
+                <Label Grid.Row="1" Text="Курс:" FontAttributes="Bold" />
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="2 курс" />
+
+                <Label Grid.Row="2" Text="Група:" FontAttributes="Bold" />
+                <Label Grid.Row="2"
+                       Grid.Column="1"
+                       Text="К-24" />
+
+                <Label Grid.Row="3" Text="Рік:" FontAttributes="Bold" />
+                <Label Grid.Row="3"
+                       Grid.Column="1"
+                       Text="2025" />
+            </Grid>
+
+            <BoxView HeightRequest="2" Color="Gray" />
+
+            <Label Text="Опис програми"
+                   FontSize="18"
+                   FontAttributes="Bold" />
+
+            <Label Text="Диспетчер для роботи з JSON-файлами студентського парламенту."
+                   LineBreakMode="WordWrap" />
+
+            <Label Text="Функції: відкриття/збереження JSON, додавання/редагування/видалення записів, пошук за 3 критеріями (LINQ), відображення у вигляді таблиці (Grid/CollectionView)."
+                   LineBreakMode="WordWrap" />
+
+            <BoxView HeightRequest="2" Color="Gray" />
+
+            <Label Text="Лабораторна робота №3"
+                   FontSize="16"
+                   FontAttributes="Bold" />
+
+            <Label Text="Розробка програм обробки файлів у форматі JSON" />
+
+            <Button Text="Закрити"
+                    Clicked="OnClose"
+                    Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
